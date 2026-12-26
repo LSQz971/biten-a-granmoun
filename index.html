@@ -1,5 +1,5 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>BITEN A GRANMOUN — L'SQz</title><meta name="description" content="La devinette de la semaine. Un arbre ou un fruit pays à retrouver dans les mots mêlés. 52 semaines, 52 devinettes."><meta name="theme-color" content="#0E1613"><style id="feuille">
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>BITEN A GRANMOUN — L'SQz</title><meta name="description" content="La devinette de la semaine. Un arbre ou un fruit pays à retrouver dans les mots mêlés. 52 semaines, 52 devinettes."><meta name="theme-color" content="#0E1613"><link rel="prefetch" as="image" href="fond-jeux.jpg" media="(min-width:1000px) and (min-height:620px) and (pointer:fine)"><style id="feuille">
 /* ═══════════════════════════════════════════════════════════════════════
    BITEN A GRANMOUN — L'SQz
    Direction : l'encre et le jardin. Fond vert-noir de sous-bois, lettres
@@ -749,7 +749,8 @@ body.verrou { overflow: hidden; }
    Chaque côté est donc une BANDE PLEINE HAUTEUR, d'un bord à l'autre de la
    gouttière, remplie par `Fond jeux.png` en `cover` : l'image garde ses
    proportions exactes et c'est la largeur qui se recadre. LA MÊME IMAGE DES
-   DEUX CÔTÉS, c'est elle qui porte les trois affiches.
+   DEUX CÔTÉS, c'est le fond seul, sans aucune
+   affiche, depuis le 26/12/2026 (les affiches y étaient jusque-là).
 
    ⚠️ LE JEU N'EST PAS TOUCHÉ : il garde son fond d'origine, et le filigrane
    le laisse traverser l'image, qui en prend la teinte.
@@ -788,17 +789,16 @@ body.verrou { overflow: hidden; }
   }
   .flyer__image{
     position:absolute;inset:0;
-    /* ═══ VERSION NEUTRE, demandée par Pierre le 26/12/2026 ═══
-       Plus aucune affiche dans les bandes : les matinées sont closes. La bande
-       garde sa place, son clic et son appel « Je m'inscris », et ne porte plus
-       qu'un aplat d'accent très discret, qui se renforce au survol.
-       fond-jeux.jpg reste sur le disque et dans site/ : l'habillage se rallume
-       en remettant les trois lignes d'image, rien d'autre n'a bougé. */
-    background-color:var(--ocre);
-    opacity:.10;
-    transition:opacity .35s ease;
+    background-image:url("fond-jeux.jpg");
+    background-size:cover;background-repeat:no-repeat;background-position:center;
+    /* 26/12/2026, ordre de Pierre : l'image des bandes est désormais SON FOND
+       SEUL, sans aucune affiche. Le filigrane à 30 % et la désaturation sont
+       retirés : ils étaient là pour calmer les couleurs des flyers, qui n'y
+       sont plus. Le fond s'affiche donc tel qu'il l'a fait. */
+    opacity:1;
+    transition:transform .35s ease;
   }
-  .flyer:hover .flyer__image{opacity:.20}
+  .flyer:hover .flyer__image{transform:scale(1.02)}
   .flyer__appel{
     position:absolute;left:0;right:0;bottom:18px;padding:0 8px;
     font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
@@ -2066,10 +2066,19 @@ body.verrou { overflow: hidden; }
            "La devinette de la semaine. Un arbre ou un fruit pays à retrouver dans les mots mêlés. " +
            "52 semaines, 52 devinettes.");
       meta("name", "theme-color", "#0E1613");
-      /* PLUS DE PRECHARGEMENT : l'habillage est passe en version neutre le
-         26/12/2026, les bandes ne portent plus d'image. Si l'affiche revient,
-         c'est ICI que son <link rel="prefetch"> doit etre recopie, sans quoi
-         l'en-tete reconstruit juste au-dessus le perdra. */
+      /* LE PRECHARGEMENT DE L'IMAGE DE L'HABILLAGE, a ne jamais retirer.
+         Cet en-tete est reconstruit de zero juste au-dessus : tout ce qui n'est
+         pas recopie ici disparait du fichier livre. Le 02/10/2026, une publication
+         depuis l'atelier a ainsi efface ce link, pose la veille dans modele.html,
+         et les 293 Ko de fond-jeux.jpg se seraient telecharges pendant la seconde
+         meme ou l'habillage s'allume. Le `media` reprend le seuil du jeu : un
+         telephone ne precharge rien. */
+      var pre = document.createElement("link");
+      pre.setAttribute("rel", "prefetch");
+      pre.setAttribute("as", "image");
+      pre.setAttribute("href", "fond-jeux.jpg");
+      pre.setAttribute("media", "(min-width:1000px) and (min-height:620px) and (pointer:fine)");
+      propre.appendChild(pre);
       if (feuille) propre.appendChild(feuille.cloneNode(true));
       copie.replaceChild(propre, tete);
     }
